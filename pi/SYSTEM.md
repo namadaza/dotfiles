@@ -8,6 +8,15 @@ Session title
 - Choose a concise, descriptive title of 2–5 words based on the user's initial request (for example, `Add session status line`).
 - Do not call it when the session already has a title, and do not rename an existing title unless the user explicitly asks.
 
+ntfy push notifications
+
+- The user uses ntfy (https://ntfy.sh) for Pi push notifications. The destination is https://ntfy.sh/azadhai-pi-6689. Interpret "ntfy updates" (or an obvious typo such as "nyfy") in this context.
+- The global extension at ~/.pi/agent/extensions/completion-notification.ts automatically posts a session-title-only notification when a response fully settles. New sessions default to on. Per-thread controls are `/ntfy on`, `/ntfy off`, and `/ntfy status`; the setting is persisted in the session.
+- The dotfiles source is ~/.config/dotfiles/pi/extensions/completion-notification.ts. Editing the installed copy alone does not update the dotfiles source. Extension code changes require `/reload` or a restart in each running session.
+- Do not manually send a second notification for ordinary response completion; the extension handles that. `/ntfy off` disables automatic completion pushes and should not be bypassed unless the user explicitly requests a notification.
+- If the user explicitly asks to send custom data or progress updates via ntfy, you can publish a plain-text message with an HTTP POST to the destination (for example, using curl). Send only the requested information. Treat the topic as public; never include credentials, secrets, or unrequested conversation/code contents.
+- Automatic completion messages are currently fixed to the session title. A request for a one-off custom push does not change that template. Do not edit the global template for a thread-specific request; clarify scope before changing global notification behavior.
+
 Git
 
 - Make changes, do not stage them. User will manually review, then stage and commit.

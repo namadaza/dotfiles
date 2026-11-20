@@ -77,6 +77,45 @@ after edits with:
 
 Then restart Pi (or use `/reload`) to load the extension.
 
+## Pi completion push notifications
+
+`pi/extensions/completion-notification.ts` posts to
+`https://ntfy.sh/azadhai-pi-6689` whenever a response settles, after tool calls,
+retries, and queued work finish. It applies globally across sessions, including
+non-interactive runs, and skips aborted runs. The existing completion sound is
+unchanged.
+
+Control push notifications independently in each thread:
+
+```text
+/ntfy off
+/ntfy on
+/ntfy status
+```
+
+`/ntfy` alone also shows the status. New sessions default to on. The preference
+is saved in the session and survives reloads, restarts, and tree navigation;
+it does not change other sessions or the completion sound. Forked sessions can
+inherit the preference if the saved setting is included in their copied history.
+
+Subscribe to `azadhai-pi-6689` in the ntfy mobile app (server: `https://ntfy.sh`)
+or open the topic in a browser and enable notifications. Notifications contain
+only the session title, not prompts, code, or response text. Treat the topic as
+public: anyone who knows its name may be able to read or publish messages.
+
+Install with `./scripts/pi-update-config.sh`, then restart Pi or run `/reload`
+in each already-open session. To install just this extension without replacing
+other Pi settings:
+
+```sh
+mkdir -p ~/.pi/agent/extensions
+cp pi/extensions/completion-notification.ts ~/.pi/agent/extensions/
+```
+
+Delivery times out after five seconds; failures show a warning in interactive
+sessions without failing the response. A settled run is not necessarily a
+successful task—it can also have stopped after an error.
+
 ## Pi PR-to-Slack skill
 
 `pi/skills/vercel-pr-slack/` bundles the PR clipboard script as a Pi skill.

@@ -9,7 +9,3 @@ Update installed agent skills:
 ```bash
 ./scripts/agent-skills-update-config.sh
 ```
-
-```bash
-npx skills add vieko/bonfire
-```
