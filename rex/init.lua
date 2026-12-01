@@ -36,7 +36,7 @@ rex.bind("alt+1", "session_tab_goto", { index = 1 })
 rex.bind("alt+2", "session_tab_goto", { index = 2 })
 rex.bind("alt+3", "session_tab_goto", { index = 3 })
 rex.bind("alt+4", "session_tab_goto", { index = 4 })
-rex.bind("alt+backspace", "pane.close")
+-- Leave alt+backspace available for deleting the previous word in the shell.
 rex.bind("ctrl+b>s", "session.switch")
 
 -- Send the prefix itself to terminal programs.
