@@ -115,6 +115,21 @@ cp pi/extensions/completion-notification.ts ~/.pi/agent/extensions/
 Delivery times out after five seconds; failures show a warning in interactive
 sessions without failing the response. A settled run is not necessarily a
 successful task—it can also have stopped after an error.
+## Pi activity in Rex
+
+`pi/extensions/rex-activity.ts` reports Pi activity to Rex's eye/activity view
+using OSC 7501 (`app=pi`). It only emits status when `REX_BLOCK` is set and
+stdout is a TTY:
+
+- Session start: `idle`.
+- Agent start: `working`.
+- Agent settled: `done`, after generation, tool calls, retries, and queued work finish.
+- Session shutdown: `clear`.
+
+Install/update with `./scripts/pi-update-config.sh`. Once each running agent
+finishes its current task, run `/reload` in each Pi tab. New Pi instances load
+it automatically. No changes to Rex's `init.lua` are needed. This integration
+does not report approval/question states.
 
 ## Pi PR-to-Slack skill
 
