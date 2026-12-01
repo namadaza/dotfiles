@@ -19,7 +19,36 @@ Set this up to hold configurations for commonly used tools, as well as bash scri
 - ghostty -- terminal
 - hunk -- git diff viewer (`hunk diff --watch`, `hunk show`)
 - nvim -- LazyVim-based Neovim config
+- rex -- terminal multiplexer
 - sketchybar -- menu bar replacement
+
+## Rex configuration
+
+Edit `rex/init.lua` in this repo, then install it with:
+
+```sh
+./scripts/rex-update-config.sh
+```
+
+The script copies it to `~/.config/rex/init.lua`, replacing the installed copy.
+It works from any working directory. Choose **Reload Config** in Rex to activate
+changes; the script does not restart Rex or alter running sessions.
+
+The config preserves the migrated tmux/kitty shortcuts and the custom
+`session_tab_goto` action. Numbered shortcuts explicitly select tabs **within the
+session where the shortcut was pressed**, rather than using `client.tab.goto`:
+
+- `cmd+k` (Rex default) or `ctrl+b`, then `s`: session picker.
+- `ctrl+b`, then `1`–`4`, or `alt+1`–`alt+4`: select a tab in the current session.
+- `ctrl+b`, then `5`, or `alt+enter`: new tab.
+- `alt+,` or `shift+cmd+i`: rename tab.
+- `ctrl+b`, then `ctrl+b`: send a literal `ctrl+b` to the terminal.
+
+Workspace convention: one session per repo/feature (for example, `gtm / main`),
+with four single-terminal tabs: **Terminal**, **Dev server**, **Pi 1**, **Pi 2**.
+Sessions, tabs, working directories, running processes, and agent conversations
+are Rex server state, not stored or recreated by this config/update script.
+No theme, credentials, or machine-specific session IDs are included.
 
 ## Pi status line
 
