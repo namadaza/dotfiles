@@ -2,5 +2,5 @@
   "tuiMode": "fullscreen",
   "suggestCommit": false,
   "defaultProvider": "vercel-ai-gateway",
-  "defaultModel": "zai/glm-5.2"
+  "defaultModel": "openai/gpt-6.1-sol-fast"
 }
