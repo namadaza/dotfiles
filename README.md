@@ -30,9 +30,23 @@ Edit `rex/init.lua` in this repo, then install it with:
 ./scripts/rex-update-config.sh
 ```
 
-The script copies it to `~/.config/rex/init.lua`, replacing the installed copy.
-It works from any working directory. Choose **Reload Config** in Rex to activate
-changes; the script does not restart Rex or alter running sessions.
+The script copies `init.lua` and the pane-title helpers to `~/.config/rex/`,
+replacing the installed copies. It works from any working directory. Choose
+**Reload Config** in Rex to activate init.lua changes, or run `rex config reload`.
+It does not restart Rex or stop running terminals.
+
+On macOS, it also installs/restarts the `com.azadhai.rex-pane-titles` LaunchAgent.
+The watcher keeps terminal pane labels in the format **session · tab number · tab
+name**, including new sessions/tabs, renames, reordering, and terminal title
+changes. Explicit server tab labels take precedence; unnamed tabs use their
+terminal-reported title. Labels are limited to 128 characters. The watcher
+replaces custom terminal pane labels, but does not rename sessions or tabs.
+It reconciles events immediately (with a short debounce) and checks all sessions
+every ten seconds as a fallback. Logs live in `~/Library/Logs/Rex/pane-titles*.log`.
+Use `ctrl+b`, then `t` for a manual refresh and to make pane headers always visible.
+The watcher starts again at login; rerun the update script after changing it.
+To stop it: `launchctl bootout gui/$(id -u)/com.azadhai.rex-pane-titles`.
+Delete `~/Library/LaunchAgents/com.azadhai.rex-pane-titles.plist` to disable it at login.
 
 The config preserves the migrated tmux/kitty shortcuts and the custom
 `session_tab_goto` action. Numbered shortcuts explicitly select tabs **within the
