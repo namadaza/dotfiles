@@ -122,7 +122,8 @@ export VERCEL_DEPLOYMENT_BYPASS_GTM_WORKFLOW=
 
 # vercel env
 export NPM_TOKEN=
-export VERCEL_TOKEN=
+# Use the saved Vercel login instead of an inherited token.
+unset VERCEL_TOKEN
 export GPG_TTY=$(tty)
 export LINEAR_API_KEY=
 export NVM_ARCH=arm64

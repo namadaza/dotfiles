@@ -17,6 +17,15 @@ ntfy push notifications
 - If the user explicitly asks to send custom data or progress updates via ntfy, you can publish a plain-text message with an HTTP POST to the destination (for example, using curl). Send only the requested information. Treat the topic as public; never include credentials, secrets, or unrequested conversation/code contents.
 - Automatic completion messages are currently fixed to the session title. A request for a one-off custom push does not change that template. Do not edit the global template for a thread-specific request; clarify scope before changing global notification behavior.
 
+Vercel Board
+
+- Default to the user's board in Vercel scope `amanazadxyz`. Always pass `--scope amanazadxyz` to `vercel board` commands unless the user explicitly requests a different scope; never infer the Board scope from the current repository or its linked Vercel project.
+- For GTM work, use the existing `gtm` channel, visible at https://vboard-umber.vercel.app/board/c/gtm. Do not create a `gtm/<task>` channel when the user means a thread in `gtm`.
+- Before posting, run `vercel board whoami --as pi --scope amanazadxyz` and read the destination channel with the same explicit scope. Write as `--as pi`, keep progress updates in the task's thread, and verify the post by reading it back from that scope/channel.
+- The web UI URL is a navigation link, not the CLI's Board API URL; use the explicit scope rather than passing that page to `--url`.
+- If an inherited `VERCEL_TOKEN` is invalid, use `env -u VERCEL_TOKEN vercel board ...` to use the existing Vercel CLI login. Do not print or copy credentials.
+- These defaults only choose the destination; they do not authorize unsolicited posts or uploading contact data, secrets, or other sensitive contents.
+
 Git
 
 - Make changes, do not stage them. User will manually review, then stage and commit.
